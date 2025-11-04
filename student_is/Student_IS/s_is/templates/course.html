@@ -1,0 +1,22 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/course.css' %}">
+
+{% block content %}
+
+<body>
+    <header>
+        <h1>課程資訊</h1>
+    </header>
+    <main>
+        <div class="table">
+            <div id = "name"><h1>「 {{course.title}} 」</h1></div>
+            <div><p>課號 : {{course.pk}}</p></div>
+            <div> <p>任課老師 : {{course.teacher}}</p></div>
+            <div><p>修課學生名單 : {{course.studentbook}}</p></div>
+            <div><p>期中分數 : {{course.score1}}</p></div>
+            <div><p>期末分數 : {{course.score2}}</p></div>
+        </div>
+    </main>
+</body>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+{% block content %}
+{% comment %} 我是註解 {% endcomment %}
+<body>
+    <header>
+        <div class="title">
+            <h1>學生資訊系統</h1>
+        </div>
+        <div class="newClass">
+            <a href = "{% url 'add_course'%}" id="newClass">新增課程</a>
+        </div>
+    </header>
+    <section class = "main">
+        {% for t in names %}
+            <div class = "Names">
+                <div class ="className">
+                    <a href = "{% url 'course' t.pk %}"><p>「 {{t.title}} 」</p></a>
+                </div>
+                <div class="score">
+                    <p>各科分數: 
+                        {% if t.score %}
+                            {{ t.score }}
+                        {% else %}
+                            未登分
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="avg">
+                    <p>各科平均: 
+                        {% if t.avg %}
+                            {{ t.avg }}
+                        {% else %}
+                            未登分
+                        {% endif %}
+                    </p>
+                </div>
+                <a href = "{% url 'delete_course' t.pk%}" id="delete"><p>退選</p></a>
+                <span></span>
+            </div>
+        {% endfor %}
+
+    </section>
+</body>
+{% endblock %}
+{% if messages %}
+<script>
+    {% for message in messages %}
+        alert("{{message}}")
+    {% endfor %}
+</script>
+{% endif %}

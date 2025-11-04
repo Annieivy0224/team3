@@ -1,0 +1,114 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    display: flex;
+    justify-items: center;
+    flex-direction: column;
+    text-align: center; 
+    align-items: center;
+    background-color: rgb(119, 183, 226);
+    
+}
+
+header{
+    display: flex;
+    flex-direction: row;
+    gap:10px;
+}
+
+.title{
+    width: 300px;
+    height: 90px;
+    align-content: center;
+    color: #fff;
+    background-color: rgb(27, 65, 108);
+    border: solid 7px #131539;
+    border-radius: 20px;
+    padding: 10px 5px;
+    margin: 10px 15px 20px;
+    font-size: 20px;
+}
+
+.newClass{
+    position: absolute;
+    top: 50px;
+    right: 200px;
+}
+
+#newClass{
+    font-size: 25px;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    background-color: #fff;
+    border: solid 3px #131539;
+    color: #141629;
+    text-decoration: none;
+}
+
+.newClass :visited{
+    color: #141629;
+}
+
+#delete{
+    color:#fff;
+    font-size: 25px;
+    text-decoration: none;
+    justify-items: end;
+    padding-right: 100px;
+}
+
+.main{
+    color: #fff;
+    background-color: rgb(26, 58, 95);
+    width: 80vw;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.Names{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin: 10px 5px;
+}
+
+.className{
+    font-size: 40px;
+    margin: 10px 250px;
+    background-color: #87b6ef;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.className a{
+    text-decoration: none;
+    font-size: 40px;
+    color: #141629;
+}
+
+.className a:visited{
+    color: #141629;
+}
+
+.className a:hover{
+    color: #ffffff;
+}
+
+
+
+
+.score{
+    font-size: 30px;
+}
+.avg{
+    font-size: 30px;
+}
+
+.Names span{
+    border: #999ccd solid 2px;
+    margin: 25px 40px 10px;
+}

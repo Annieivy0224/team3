@@ -1,0 +1,45 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    text-align: center;
+    background-color:rgb(119, 183, 226);
+}
+
+header{
+    background-color: rgb(46, 90, 141);
+    width: 250px;
+    padding: 20px;
+    margin: 30px;
+    border-radius: 10px;
+    border: solid #131539 5px;
+}
+
+header h1{
+    color: rgb(255, 255, 255);
+    font-size: 35px;
+}
+
+.table{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: rgb(37, 83, 136);
+    border: #131539 solid 5px;
+    border-radius: 10px;
+    width: 60vw;
+    min-height: 50vh;
+    gap: 10px;
+    color: #fff;
+}
+
+#name{
+    margin-bottom: 10px;
+}

@@ -1,0 +1,49 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    display: flex;
+    justify-items: center;
+    flex-direction: column;
+    text-align: center; 
+    align-items: center;
+    background-color: rgb(119, 183, 226);
+    
+}
+
+header h1{
+    width: 300px;
+    height: 90px;
+    align-content: center;
+    color: #fff;
+    background-color: rgb(27, 65, 108);
+    border: solid 7px #131539;
+    border-radius: 20px;
+    padding: 10px 5px;
+    margin: 20px 15px 20px;
+    font-size: 40px;
+}
+
+.newClass{
+    background-color: rgb(27, 65, 108);
+    border-radius: 20px;
+}
+#name{
+    color: #fff;
+    font-size: 35px;
+}
+#title{
+    font-size: 35px;
+
+}
+#button{
+    font-size: 25px;
+    background-color: #87b6ef;
+    border-radius: 20px;
+    border: solid 3px #131539;
+    padding: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}

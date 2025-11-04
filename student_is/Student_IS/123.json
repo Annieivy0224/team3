@@ -1,0 +1,44 @@
+[
+{
+  "model": "s_is.classnames",
+  "pk": 1,
+  "fields": {
+    "title": "網站應用程式設計",
+    "score": 100,
+    "avg": 100,
+    "teacher": "林俊杰",
+    "name": "栗子",
+    "studentbook": "栗子",
+    "score1": 100,
+    "score2": 100
+  }
+},
+{
+  "model": "s_is.classnames",
+  "pk": 2,
+  "fields": {
+    "title": "戀愛這門學問",
+    "score": 59,
+    "avg": 40,
+    "teacher": "陳家豪",
+    "name": "豬魚",
+    "studentbook": "豬魚",
+    "score1": 99,
+    "score2": 0
+  }
+},
+{
+  "model": "s_is.classnames",
+  "pk": 3,
+  "fields": {
+    "title": "清潔外牆大樓實作",
+    "score": 95,
+    "avg": 95,
+    "teacher": "茱麗葉",
+    "name": "衛生紙",
+    "studentbook": "衛生紙",
+    "score1": 98,
+    "score2": 95
+  }
+}
+]
