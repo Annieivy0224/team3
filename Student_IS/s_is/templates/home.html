@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">歡迎來到校務課程系統</h1>
+        
+        {% if user.is_authenticated %}
+            <p class="col-md-8 fs-4">你好，{{ user.username }}！</p>
+            
+            {% if user.is_teacher %}
+                <p class="fs-5 text-primary">您的身分是：<strong>教師</strong></p>
+                <a class="btn btn-primary btn-lg" href="{% url 'teacher_dashboard' %}">授課與評分</a>
+            {% elif user.is_student %}
+                <p class="fs-5 text-success">您的身分是：<strong>學生</strong></p>
+                <a class="btn btn-success btn-lg" href="{% url 'student_dashboard' %}">查看我的成績單</a>
+            {% elif user.is_superuser %}
+                <p class="fs-5 text-warning">您的身分是：<strong>系統管理員</strong></p>
+                <a class="btn btn-warning btn-lg" href="{% url 'admin:index' %}">進入 Django Admin</a>
+            {% endif %}
+            
+            <a class="btn btn-outline-secondary btn-lg ml-2" href="{% url 'course_list' %}">瀏覽所有課程</a>
+
+        {% else %}
+            <p class="col-md-8 fs-4">請先登入或註冊以使用系統功能。</p>
+            <a class="btn btn-primary btn-lg" href="{% url 'login' %}">登入</a>
+            <a class="btn btn-outline-primary btn-lg" href="{% url 'register' %}">註冊學生帳號</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

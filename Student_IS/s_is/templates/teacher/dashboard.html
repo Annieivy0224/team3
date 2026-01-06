@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}教師授課管理{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>教師授課管理</h2>
+    <a href="{% url 'create_course' %}" class="btn btn-primary">＋ 開設新課程</a>
+</div>
+
+<div class="row">
+    {% for course in my_courses %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">{{ course.name }}</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-secondary">{{ course.description|truncatechars:50 }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-info text-dark">{{ course.enrollment_set.count }} 位學生</span>
+                    
+                    <a href="{% url 'grade_course' course.id %}" class="btn btn-outline-primary">
+                        進入評分 &raquo;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">你目前沒有開設任何課程。</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

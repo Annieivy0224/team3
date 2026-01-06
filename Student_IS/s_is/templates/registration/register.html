@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}註冊帳號{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <!-- 學生沒登入 = 顯示教師註冊 -->
+            {% if user.is_authenticated %} 
+                <div class="card-header">教師註冊</div>
+            {% else %}
+                <div class="card-header">學生註冊</div>
+            {% endif %}
+
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary w-100">註冊</button>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                已有帳號？ <a href="{% url 'login' %}">登入</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}修改個人資料{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">編輯個人檔案</div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3 text-center">
+                        {% if user.avatar %}
+                            <img src="{{ user.avatar.url }}" class="rounded-circle mb-2" width="100" height="100" style="object-fit: cover;">
+                        {% else %}
+                            <div class="bg-secondary rounded-circle d-inline-block" style="width:100px; height:100px; line-height: 100px; color: white;">無</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">姓名</label>
+                        <input type="text" name="username" value="{{ form.username.value|default_if_none:'' }}" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">電子郵件</label>
+                        <input type="email" name="email" value="{{ form.email.value|default_if_none:'' }}" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">個人頭像</label>
+                        
+                        <input type="file" name="avatar" class="form-control">
+
+                        {% if user.avatar %}
+                            <div class="form-check mt-1">
+                                <input class="form-check-input" type="checkbox" name="avatar-clear" id="avatar-clear_id">
+                                <label class="form-check-label text-danger" for="avatar-clear_id">
+                                    刪除目前的頭貼
+                                </label>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">儲存修改</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

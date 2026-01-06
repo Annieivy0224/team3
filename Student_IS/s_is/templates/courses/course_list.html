@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}課程總覽{% endblock %}
+
+{% block content %}
+<!-- <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>課程總覽</h2>
+    {% if user.is_teacher or user.is_superuser %}
+        <a href="{% url 'create_course' %}" class="btn btn-primary">＋ 開設新課程</a>
+    {% endif %}
+</div> -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>課程總覽</h2>
+    
+    <div class="d-flex gap-2">
+        <form method="get" action="" class="d-flex">
+            
+            <input class="form-control me-2" type="search" name="q" 
+                value="{{ request.GET.q|default_if_none:'' }}" 
+                placeholder="搜尋課程名稱...">
+            
+            {% if request.GET.q %}
+                <a href="{% url 'course_list' %}" class="btn btn-outline-danger me-2 text-nowrap" style="height: 40px; align-content: center;">
+                    清除
+                </a>
+            {% endif %}
+
+            <button class="btn btn-outline-secondary" type="submit" style="height: 40px; width: 90px; align-content: center;">搜尋</button>
+        </form>
+
+        {% if user.is_teacher or user.is_superuser %}
+            <a href="{% url 'create_course' %}" class="btn btn-primary text-nowrap" style="height: 40px;">＋ 開設新課程</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm hover-shadow">
+            <div class="card-body">
+                <h5 class="card-title fw-bold text-primary">{{ course.name }}</h5>
+                
+                <h6 class="card-subtitle mb-3 text-muted d-flex align-items-center">
+                    {% if course.teacher.avatar %}
+                        <img src="{{ course.teacher.avatar.url }}" class="rounded-circle me-2" style="width: 25px; height: 25px; object-fit: cover;">
+                    {% else %}
+                        <div class="rounded-circle bg-secondary me-2" style="width: 25px; height: 25px;"></div>
+                    {% endif %}
+                    {{ course.teacher.username }} 老師
+                </h6>
+                
+                <p class="card-text text-secondary">
+                    {{ course.description|truncatechars:60 }}
+                </p>
+                
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <a href="{% url 'course_detail' course.id %}" class="btn btn-sm btn-outline-info">
+                        查看詳情/留言
+                    </a>
+
+{% if user.is_student %}
+    {% if course.id in enrolled_course_ids %}
+        <form action="{% url 'drop_course' course.id %}" method="post"
+              onsubmit="return confirm('確定要退選這門課嗎？');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger">退選課程</button>
+        </form>
+    {% else %}
+        <form action="{% url 'add_course' course.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-success">加選課程</button>
+        </form>
+    {% endif %}
+{% endif %}
+
+                </div>
+            </div>
+            <div class="card-footer text-muted bg-transparent border-top-0">
+                <small>修課人數：{{ course.enrollment_set.count }} 人</small>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning text-center" style="font-size: 20px;">
+            目前沒有任何課程。<br>
+            {% if user.is_teacher %}
+                <a href="{% url 'create_course' %}" class="alert-link">點擊這裡開設第一門課</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    /* 讓卡片滑鼠移過去有浮起的效果 */
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+        transition: all 0.3s ease;
+    }
+</style>
+{% endblock %}

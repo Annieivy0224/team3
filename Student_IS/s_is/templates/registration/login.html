@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}登入{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="card mt-5">
+            <div class="card-header text-center">登入系統</div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary w-100">登入</button>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                還沒有帳號？ <a href="{% url 'register' %}">註冊學生帳號</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

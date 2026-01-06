@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}新增課程{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">開設/新增課程</div>
+            <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label">課程名稱</label>
+                {{ form.name }} </div>
+
+            <div class="mb-3">
+                <label class="form-label">課程描述</label>
+                {{ form.description }}
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">期中考佔比 (%)</label>
+                    <input type="number" name="midterm_weight" class="form-control" value="30">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">期末考佔比 (%)</label>
+                    <input type="number" name="final_weight" class="form-control" value="70">
+                </div>
+                <div class="form-text text-danger">
+                    * 兩者相加必須等於 100
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">建立課程</button>
+        </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

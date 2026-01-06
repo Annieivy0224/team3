@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>我的課程</h2>
+
+<div class="alert alert-info">
+    <h4>總修課程數： <strong>{{ semester_class }}</strong> 堂</h4>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>課程名稱</th>
+            <th>授課教師</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for enrollment in enrollments %}
+        <tr>
+            <td>{{ enrollment.course.name }}</td>
+            <td>{{ enrollment.course.teacher.username }}</td>
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>我的成績單</h2>
+
+<div class="alert alert-info">
+    <h4>本學期平均分數： <strong>{{ semester_average|floatformat:2 }}</strong> 分</h4>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>課程名稱</th>
+            <th>授課教師</th>
+            <th>期中考</th>
+            <th>期末考</th>
+            <th>學期成績</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for enrollment in enrollments %}
+        <tr>
+            <td>{{ enrollment.course.name }}</td>
+            <td>{{ enrollment.course.teacher.username }}</td>
+            <td>
+                {% if enrollment.midterm_score %}
+                    {{ enrollment.midterm_score|floatformat:0 }}
+                    <div class="text-muted" style="font-size: 0.7em;">(佔{{ enrollment.course.midterm_weight }}%)</div>
+                {% else %}
+                    <span class="text-muted">-</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if enrollment.final_score %}
+                    {{ enrollment.final_score|floatformat:0 }}
+                    <div class="text-muted" style="font-size: 0.7em;">(佔{{ enrollment.course.final_weight }}%)</div>
+                {% else %}
+                    <span class="text-muted">-</span>
+                {% endif %}
+            </td>
+            <td class="fw-bold">
+                {% if enrollment.final_grade %}
+                    {{ enrollment.final_grade }}
+                {% else %}
+                    <span class="text-muted">未登分</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
